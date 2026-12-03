@@ -3,7 +3,9 @@ package com.example.task5
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -34,6 +36,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +49,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.task5.ui.theme.Task5Theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -61,20 +65,92 @@ import androidx.wear.tooling.preview.devices.WearDevices
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.math.absoluteValue
+import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
+    private var totalSum = 0
+    private var productSize = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            Task5Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WaterTracker()
-                }
+            ShoppingCartScreen()
+        }
+    }
+    @Composable
+    fun ShoppingCartScreen() {
+        val context = LocalContext.current
+        var products by remember {
+            mutableStateOf(
+                listOf(
+                    Product(0, "Товар #1", 100),
+                    Product(1, "Товар #2", 150),
+                    Product(2, "Товар #3", 56)
+                )
+            )
+        }
+
+        productSize = products.size
+
+        var freeShippingToastShown by remember { mutableStateOf(false) }
+
+        LaunchedEffect(totalSum) {
+            if (totalSum > 500 && !freeShippingToastShown) {
+                Toast.makeText(context, "Доставка бесплатная!", Toast.LENGTH_SHORT).show()
+                freeShippingToastShown = true
+            } else if (totalSum <= 500) {
+                freeShippingToastShown = false
+            }
+        }
+
+        Column {
+            totalSum = 0
+            for (product in products) {
+                Text(text = product.name + " - " + product.price + " рублей")
+                totalSum += product.price
+                productSize++
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(text = "Товаров на сумму: $totalSum рублей")
+            AddProductSection {
+                products = products + Product(
+                    id = products.size,
+                    name = "Товар #${products.size + 1}",
+                    price = Random.nextInt(0, 100)
+                )
+            }
+            RemoveProductSection ( productSize > 0,
+                {
+                    productSize--;
+                    products = products.dropLast(1)
+            }
+            )
+        }
+    }
+    @Composable
+    fun AddProductSection(
+        onAdd: () -> Unit
+    ) {
+        // Если сумма заказа больше 500, то показываем сообщение о бесплатной доставке
+        if (totalSum > 500) {
+            Toast.makeText(LocalContext.current, "Доставка бесплатная!", Toast.LENGTH_SHORT).show()
+        }
+        Button(onClick = onAdd) {
+            Text(text = "Добавить товар")
+        }
+    }
+    @Composable
+    fun RemoveProductSection(
+        isEnable: Boolean,
+        onRemove: () -> Unit
+    ) {
+        if (isEnable) {
+            Button(onClick = onRemove) {
+                Text(text = "Удалить товар")
             }
         }
     }
 }
+
 
 // TASK 1 //
 @Composable
