@@ -1,34 +1,72 @@
 package com.example.task5.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import com.example.task5.R
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+// Archivo Black — для заголовков
+val headingFontFamily = FontFamily(
+    Font(
+        resId = R.font.archivoblack,
+        weight = FontWeight.Black
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
+)
+
+// UnifrakturMaguntia — для декоративных заголовков
+val displayFontFamily = FontFamily(
+    Font(
+        resId = R.font.unifrakturmaguntia,
+        weight = FontWeight.Normal
+    )
+)
+
+// Стандартные значения Material 3
+val baseline = Typography()
+
+// Пользовательская типографика
+val AppTypography = Typography(
+
+    // Декоративные заголовки
+    displayLarge = baseline.displayLarge.copy(
+        fontFamily = displayFontFamily
     ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayMedium = baseline.displayMedium.copy(
+        fontFamily = displayFontFamily
+    ),
+    displaySmall = baseline.displaySmall.copy(
+        fontFamily = displayFontFamily
+    ),
+
+    // Обычные заголовки
+    headlineLarge = baseline.headlineLarge.copy(
+        fontFamily = headingFontFamily
+    ),
+    headlineMedium = baseline.headlineMedium.copy(
+        fontFamily = headingFontFamily
+    ),
+    headlineSmall = baseline.headlineSmall.copy(
+        fontFamily = headingFontFamily
+    ),
+
+    titleLarge = baseline.titleLarge.copy(
+        fontFamily = headingFontFamily
+    ),
+    titleMedium = baseline.titleMedium.copy(
+        fontFamily = headingFontFamily
+    ),
+    titleSmall = baseline.titleSmall.copy(
+        fontFamily = headingFontFamily
+    ),
+
+    // Основной текст
+    bodyLarge = baseline.bodyLarge,
+    bodyMedium = baseline.bodyMedium,
+    bodySmall = baseline.bodySmall,
+
+    // Подписи и кнопки
+    labelLarge = baseline.labelLarge,
+    labelMedium = baseline.labelMedium,
+    labelSmall = baseline.labelSmall
 )
