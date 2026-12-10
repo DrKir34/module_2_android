@@ -36,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,41 +59,58 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.tooling.preview.devices.WearDevice
 import androidx.wear.tooling.preview.devices.WearDevices
-import com.example.compose.AppTheme
+import com.example.task5.ui.theme.AppTheme
 import kotlin.math.absoluteValue
 
+private const val TAG = "MainActivity"
+
+@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        Log.d(TAG, "onCreate")
+
         setContent {
-            MaterialTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.onBackground
-                    ) {
-                        Task1(modifier = Modifier.padding(innerPadding))
-                        /*Column {
-                            Text(
-                                text = "UnifrakturMaguntia",
-                                style = MaterialTheme.typography.displayLarge
-                            )
 
-                            Text(
-                                text = "Archivo Black",
-                                style = MaterialTheme.typography.headlineLarge
-                            )
+            val windowSize = calculateWindowSizeClass(this@MainActivity)
 
-                            Text(
-                                text = "Обычный текст",
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }*/
-                    }
+            AppTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    AppNavigation(
+                        windowWidthSizeClass = windowSize.widthSizeClass
+                    )
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "onResume")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "onPause")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "onStop")
+    }
+
+    override fun onDestroy() {
+        Log.d(TAG, "onDestroy")
+        super.onDestroy()
     }
 }
 val cards = listOf(
