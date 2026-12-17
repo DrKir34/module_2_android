@@ -52,4 +52,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Чтение JSON
+    implementation("com.google.code.gson:gson:2.11.0")
+
+    // Навигация
+    implementation("androidx.navigation:navigation-compose:2.10.2")
+
+    // ViewModel для Compose
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+
+    // ViewModel и coroutine scope
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
 }
